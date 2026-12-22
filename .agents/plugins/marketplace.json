@@ -1,0 +1,20 @@
+{
+  "name": "yuque-workspace-local",
+  "interface": {
+    "displayName": "语雀 Workspace"
+  },
+  "plugins": [
+    {
+      "name": "yuque-codex-bridge",
+      "source": {
+        "source": "local",
+        "path": "./plugins/yuque-codex-bridge"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

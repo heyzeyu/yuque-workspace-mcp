@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "yuque_workspace": {
+      "command": "node",
+      "args": [
+        "./mcp/server.mjs"
+      ],
+      "cwd": ".",
+      "env_vars": [
+        "PATH",
+        "HOME",
+        "YUQUE_TOKEN",
+        "YUQUE_PERSONAL_TOKEN",
+        "YUQUE_HOST",
+        "YUQUE_API_BASE_URL",
+        "HTTPS_PROXY",
+        "HTTP_PROXY",
+        "NO_PROXY",
+        "YUQUE_BRIDGE_CACHE_DIR"
+      ],
+      "startup_timeout_sec": 15,
+      "tool_timeout_sec": 150
+    }
+  }
+}

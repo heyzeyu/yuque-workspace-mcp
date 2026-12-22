@@ -1,0 +1,11 @@
+{
+  "name": "yuque-workspace-runtime",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "dependencies": {
+    "yuque-open-cli": "1.1.0",
+    "axios": "1.18.1",
+    "commander": "14.0.3"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "yuque-codex-bridge",
+  "version": "0.2.0",
+  "description": "语雀知识库、文档搜索、版本摘要、小记和画板。普通查询调用官方 CLI，写入经 MCP 预览和提交。",
+  "author": {
+    "name": "Yuque Workspace Contributors"
+  },
+  "keywords": [
+    "yuque",
+    "语雀",
+    "documents",
+    "wiki",
+    "ymd",
+    "notes",
+    "cli",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "语雀 Workspace",
+    "shortDescription": "搜索语雀文档，回顾版本变更，整理知识库与小记。",
+    "longDescription": "首次查询自动安装官方 CLI。随附六项官方技能及受控 MCP 操作。支持普通查询、YMD 章节编辑、知识库体检、文档归档和画板操作，写入前先预览。",
+    "developerName": "Yuque Workspace Contributors",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "在语雀搜索部署流程，并标明每条结论的文档来源。",
+      "按发布版本汇总这个语雀知识库最近一周的变化。",
+      "把这段讨论整理成语雀会议纪要，先给我预览。"
+    ],
+    "brandColor": "#00B96B",
+    "logo": "./assets/yuque.png",
+    "composerIcon": "./assets/yuque.png"
+  }
+}
