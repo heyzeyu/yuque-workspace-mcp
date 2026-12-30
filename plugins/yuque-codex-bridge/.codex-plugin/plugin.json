@@ -1,6 +1,6 @@
 {
   "name": "yuque-codex-bridge",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "语雀知识库、文档搜索、版本摘要、小记和画板。普通查询调用官方 CLI，写入经 MCP 预览和提交。",
   "author": {
     "name": "Yuque Workspace Contributors"

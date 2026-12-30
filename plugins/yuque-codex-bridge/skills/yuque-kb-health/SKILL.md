@@ -1,6 +1,6 @@
 ---
 name: yuque-kb-health
-description: "检查语雀知识库过期文档、目录及关联问题。 Run a health check on a Yuque knowledge base: find stale docs, docs missing from the TOC, messy TOC structure, and related docs that should link to each other, then fix what the user approves. Trigger phrases include “知识库体检”, “帮我检查哪些文档过期了”, “整理一下知识库目录”, “哪些笔记是相关的”, and “find stale docs”. For a summary of recent edits use yuque-changes-digest."
+description: "语雀知识库体检：排查过期文档、未挂入目录的文档、混乱目录结构及缺少互链的相关笔记，并在确认后修复（如“知识库体检”“哪些文档过期了”“整理知识库目录”）。近期更新汇总走 yuque-changes-digest。"
 license: MIT
 metadata:
   author: yuque

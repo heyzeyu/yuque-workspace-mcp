@@ -1,6 +1,6 @@
 ---
 name: yuque-knowledge-capture
-description: "把讨论、会议和文章沉淀成语雀文档。 Turn conversations, meetings, articles, or troubleshooting sessions into structured Yuque docs (decision records, how-tos, FAQs, meeting notes, reading notes, retros) and file them in the right place in the knowledge base TOC. Trigger phrases include “把这个记到语雀”, “沉淀成文档”, “写个会议纪要”, “帮我做阅读笔记”, and “save this to Yuque”. For one-line ideas use yuque-notes-inbox; for answering from existing docs use yuque-smart-search."
+description: "把对话、会议、文章或排查记录沉淀为结构化语雀文档并归入知识库目录（如“把这个记到语雀”“沉淀成文档”“写会议纪要”“阅读笔记”）。随手短记走 yuque-notes-inbox，检索已有文档走 yuque-smart-search。"
 license: MIT
 metadata:
   author: yuque
