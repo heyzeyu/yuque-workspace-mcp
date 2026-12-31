@@ -8,7 +8,7 @@ import {join,basename} from 'node:path';
 import {loadCli,cacheRoot,ensureCli} from '../scripts/runtime.mjs';
 import {tools,axios} from '../vendor/dist/tools.mjs';
 import {plan as nativePlan,readCommands} from '../scripts/commands.mjs';
-import {connection,hostFor,guardRequest,status} from '../scripts/access.mjs';
+import {connection,hostFor,guardRequest,status,safeError} from '../scripts/access.mjs';
 import {describe,reads,writes,validate} from '../mcp/operations.mjs';
 import {catalog,workspace} from '../mcp/workspace.mjs';
 
@@ -220,6 +220,9 @@ test('uncertain writes are not retried and errors never expose credentials',asyn
   const preview_id=await previewId(call);
   const result=await call(commit,{preview_id,confirmed:true});
   assert.match(parse(result).error,/MUTATION_OUTCOME_UNKNOWN/);
+  assert.equal(parse(result).retry,false);
+  assert.equal(parse(result).preview_id,preview_id);
+  assert.equal(parse(result).operation,'yuque_create_note');
   assert.ok(!JSON.stringify(result).includes(cfg.token));
   assert.ok((await call(commit,{preview_id,confirmed:true})).isError);
   assert.equal(requests.length,1);
@@ -333,4 +336,10 @@ test('missing original note content cannot become an empty archived note',async(
 test('sensitive values in a successful read are redacted',async()=>{
   const {call}=mock(()=>({id:123,name:cfg.token}));
   assert.doesNotMatch(JSON.stringify(await call(read,{operation:'yuque_get_user'})),/offline-test-token/);
+});
+
+test('access diagnostics distinguish identity, scope and invisible targets',()=>{
+  assert.match(safeError({statusCode:401}),/verify=true/);
+  assert.match(safeError({response:{status:403}}),/资源角色/);
+  assert.match(safeError({statusCode:404}),/不能据此认定/);
 });

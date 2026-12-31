@@ -36,8 +36,8 @@ export function safeError(error, write = false) {
   if (error instanceof UserError) return error.message;
   const code = Number(error?.statusCode ?? error?.response?.status);
   const hint = {
-    400:'参数有误', 401:'请检查令牌', 403:'请检查空间、资源权限和令牌范围',
-    404:'未找到目标或无权访问', 409:'版本冲突或存在未发布草稿，请重读后核对',
+    400:'参数有误', 401:'请在相同站点用 get_yuque_workspace_status 的 verify=true 核对身份，再核对空间和令牌权限。身份有效不代表可编辑。', 403:'请检查原空间、资源角色和令牌权限范围，勿切换账号重试',
+    404:'未找到目标或无权访问。核对站点、空间、知识库路径和文档 ID，不能据此认定文档已被删除', 409:'版本冲突或存在未发布草稿，请重读后核对',
     422:'格式或参数不受支持', 429:'请求受限'
   }[code];
   if (hint) return 'HTTP '+code+' '+hint;

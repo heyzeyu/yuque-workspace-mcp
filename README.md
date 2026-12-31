@@ -1,10 +1,12 @@
 # Yuque Workspace MCP
 
+区分身份验证失败、空间选择和资源可见性。提交结果不明时按目标回读。
+
 <img src="plugins/yuque-codex-bridge/assets/yuque.png" width="80" height="80" alt="语雀" />
 
 在 Codex 里搜索语雀知识库、追踪文档版本、整理小记，或只改动文档中的一个章节。这个第三方插件集成语雀官方 CLI、Skills 和 MCP 操作。
 
-**0.2.2** · 6 项官方技能和 1 项入口技能 · 17 条只读命令 · 5 个 MCP 工具
+**0.2.3** · 6 项官方技能和 1 项入口技能 · 17 条只读命令 · 5 个 MCP 工具
 
 普通查询直接运行插件管理的 `yuque-open-cli`。小记、画板、YMD 分节和写入使用 MCP。写入先生成本地预览，确认后再提交。全程只需安装一个插件。
 

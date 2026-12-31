@@ -58,7 +58,7 @@ export function workspace({getConnection=connection,now=Date.now}={}) {
   const pending=new Map();
   const ttl=600000;
   return async function call(name,raw={}) {
-    let mutating=false;
+    let mutating=false,operation;
     try {
       if (!Object.hasOwn(routes,name)) throw new UserError('UNKNOWN_TOOL');
       if (Buffer.byteLength(JSON.stringify(raw))>2*1024*1024) throw new UserError('INPUT_TOO_LARGE 最大 2 MiB。');
@@ -72,10 +72,12 @@ export function workspace({getConnection=connection,now=Date.now}={}) {
         if (args.verify) {
           if (!(await mcpClient(c).getUser())?.id) throw new UserError('INVALID_RESPONSE 语雀未返回用户标识。');
           result.verified=true;
+          result.verification_scope='identity_only';
+          result.target_write_access='not_checked';
         }
         return {content:[text(result)]};
       }
-      let operation,params,c;
+      let params,c;
       if (name==='commit_yuque_write') {
         const preview=pending.get(args.preview_id);
         if (!preview) throw new UserError('PREVIEW_UNAVAILABLE 预览已用、已过期或不存在。请核对原操作结果。');
@@ -103,7 +105,10 @@ export function workspace({getConnection=connection,now=Date.now}={}) {
       if (mutating) content.unshift(text({operation,submitted:true,read_back_required:true}));
       return {content};
     } catch (error) {
-      return {isError:true,content:[text({error:safeError(error,mutating),...(mutating?{check_before_retry:true}:{})})]};
+      return {isError:true,content:[text({error:safeError(error,mutating),...(mutating?{
+        operation,preview_id:raw.preview_id,check_before_retry:true,retry:false,
+        next_step:'按原站点和身份回读预览中的目标，核对版本、目录或已有记录。预览已消费，禁止自动重发。'
+      }:{})})]};
     }
   };
 }

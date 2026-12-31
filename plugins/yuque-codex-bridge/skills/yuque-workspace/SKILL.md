@@ -40,4 +40,4 @@ description: 在语雀或 Yuque 中查找、读取、编辑文档、知识库、
 
 ## 连接诊断
 
-`get_yuque_workspace_status` 默认只检查配置，`verify=true` 才联网核验当前用户。终端等价命令是 `node scripts/setup.mjs status` 和 `node scripts/setup.mjs verify`。优先复用 `YUQUE_TOKEN`、`YUQUE_PERSONAL_TOKEN`。只对配置中的语雀 HTTPS 站点发送请求。无凭据时引导用户在[官方令牌页](https://www.yuque.com/settings/tokens)按需配置本机环境变量，切勿让用户把令牌贴进对话。401、403 或站点不符时核实身份与权限，禁止切换其他身份重试。
+`get_yuque_workspace_status` 默认只检查配置，`verify=true` 才联网核验当前用户。终端等价命令是 `node scripts/setup.mjs status` 和 `node scripts/setup.mjs verify`。优先复用 `YUQUE_TOKEN`、`YUQUE_PERSONAL_TOKEN`。只对配置中的语雀 HTTPS 站点发送请求。无凭据时引导用户在[官方令牌页](https://www.yuque.com/settings/tokens)按需配置本机环境变量，切勿让用户把令牌贴进对话。401 时复核同站点的当前身份。403 时核对令牌范围和空间角色。404 时核对团队路径、知识库、文档标识和可见范围。身份校验通过仍须核对目标编辑权，禁止切换身份重试。
