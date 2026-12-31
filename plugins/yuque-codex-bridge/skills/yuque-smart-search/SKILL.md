@@ -1,6 +1,6 @@
 ---
 name: yuque-smart-search
-description: "基于语雀知识库检索问答、总结单篇文档或梳理多篇资料，并附原文引用链接（如“搜一下我的文档”“我的知识库里有没有…”“总结这篇文档”）。沉淀新内容走 yuque-knowledge-capture，查看近期变更走 yuque-changes-digest。"
+description: "根据语雀原文检索、回答并给出引用。 Answer questions and summarize from the user's own Yuque knowledge bases, with every claim linked to its source doc. Covers quick answers, single-doc summaries, knowledge-base overviews, and cited research briefs. Trigger phrases include “搜一下我的文档”, “我的知识库里有没有...”, “帮我总结一下这篇文档”, “这个知识库讲了什么”, and “search my Yuque”. To save new material use yuque-knowledge-capture; to review recent edits use yuque-changes-digest."
 license: MIT
 metadata:
   author: yuque

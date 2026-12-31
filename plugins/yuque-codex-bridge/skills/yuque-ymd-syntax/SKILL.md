@@ -1,6 +1,6 @@
 ---
 name: yuque-ymd-syntax
-description: "使用语雀 YMD（Yuque Markdown）读写含提示块、分栏、折叠块、富表格、标签、日历与原生卡片的语雀富文本文档，或在编辑已有 YMD 标签的文档时保持结构完整。"
+description: "处理语雀 YMD 富文本、标签和原生卡片。 Write and edit Yuque docs in YMD (Yuque Markdown): standard Markdown plus a small set of controlled tags for callouts, columns, collapsible blocks, rich tables, labels, calendars, and cards. Use it whenever a Yuque doc needs structure beyond plain Markdown, or when editing a doc that already contains YMD tags. Trigger phrases include “加个提示块”, “分两栏”, “做个表格”, “插个标签”, “用语雀格式写”, and “write this as a Yuque doc”."
 license: MIT
 metadata:
   author: yuque

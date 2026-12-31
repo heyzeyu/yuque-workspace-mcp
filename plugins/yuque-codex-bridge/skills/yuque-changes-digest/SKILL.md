@@ -1,6 +1,6 @@
 ---
 name: yuque-changes-digest
-description: "按语雀已发布版本历史和 diff 汇总知识库或单篇文档的实际变更（如“这周知识库改了什么”“最近更新了哪些文档”“这篇文档最近改了什么”“团队文档周报”）。知识库体检走 yuque-kb-health，内容检索问答走 yuque-smart-search。"
+description: "按语雀已发布版本和差异汇总更新。 Summarize what actually changed in Yuque knowledge bases or a single doc over a period, using published version history and diffs rather than just edit times. Trigger phrases include “这周知识库改了什么”, “最近更新了哪些文档”, “这篇文档最近改了什么”, “团队文档周报”, and “what changed in my Yuque”. For a maintenance check use yuque-kb-health; for questions about content use yuque-smart-search."
 license: MIT
 metadata:
   author: yuque

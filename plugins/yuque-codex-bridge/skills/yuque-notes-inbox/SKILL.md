@@ -1,6 +1,6 @@
 ---
 name: yuque-notes-inbox
-description: "在语雀记录、整理、合并和归档小记（如“记一下”“随手记”“先记着”“整理一下我的小记”）。将完整讨论、会议或文章沉淀为正式文档走 yuque-knowledge-capture。"
+description: "在语雀记录、整理、合并和归档小记。 Jot fleeting ideas into Yuque notes (小记), then periodically sort the inbox: group related notes by theme, merge them into documents, and archive what was merged. Trigger phrases include “记一下”, “随手记”, “先记着”, “整理一下我的小记”, “清一下收件箱”, and “capture this”. For saving a whole conversation, meeting, or article as a document use yuque-knowledge-capture."
 license: MIT
 metadata:
   author: yuque
